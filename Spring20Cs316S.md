@@ -28,6 +28,7 @@
 # Policies
 
 # Calendar
+[Public Google Calendar](https://calendar.google.com/calendar?cid=Y3JpbXNvbnZpc3RhLmNvbV91ZWE2ZGFjNzRwYmZzdm5jZTV0NWJibTltY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t)
 
 # Labs
 1. [Lab 1](Spring20Cs316sLab1)
