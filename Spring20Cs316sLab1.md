@@ -6,7 +6,7 @@ Due 2/5/2020
 ## Introduction
 
 In 1984, Ken Thompson wrote a paper called, 
-"Reflections on Trusting Trust." You should have
+["Reflections on Trusting Trust."](https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf) You should have
 already read this paper as part of your class 
 readings. If you haven't, read it right now.
 
