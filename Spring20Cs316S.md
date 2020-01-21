@@ -1,5 +1,35 @@
-Welcome to Spring 2020 CS 316s, "Computer Security"!
+# UT-Austin CS 316s Computer Security
 
-1. Syllabus
-1. [Lab 1](Spring20Cs316sLab1)
+|||
+|---|---|
+| Instructor: | Seth James Nielson (sethjn@cs.utexas.edu) |
+| TA: | Wangyang Li (wangyangli@utexas.edu) |
+| Class Times: | Mondays/Wednesdays at 3pm |
+| Location: | |
+| Slack: | utaustin-cs316s-sp20 |
+| Professor Office Hours | By Appointment |
+| TA Office Hours | TBD |
+
+
+***
+
+# Contents
+1. Overview
+1. Expectations
+1. Policies
+1. Calendar
+1. Labs
 1. Resources
+
+# Overview
+
+# Expectations
+
+# Policies
+
+# Calendar
+
+# Labs
+1. [Lab 1](Spring20Cs316sLab1)
+
+# Resources
