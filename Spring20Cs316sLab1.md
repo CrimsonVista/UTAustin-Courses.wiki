@@ -1,13 +1,10 @@
 # Lab 1. 1984
 
 |||
----
 | Assigned | 1/22/2020 |
----
 | Due      | 2/5/2020 |
----
 | Points   | 100 |
----
+
 ## Introduction
 
 In 1984, Ken Thompson wrote a paper called, 
