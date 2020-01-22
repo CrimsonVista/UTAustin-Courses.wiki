@@ -4,8 +4,8 @@
 |---|---|
 | Instructor: | Seth James Nielson (sethjn@cs.utexas.edu) |
 | TA: | Wangyang Li (wangyangli@utexas.edu) |
-| Class Times: | Mondays/Wednesdays at 3pm |
-| Location: | |
+| Class Times: | Mondays/Wednesdays at 2pm |
+| Location: | RLP 0.128 |
 | Slack: | utaustin-cs316s-sp20 |
 | Professor Office Hours | By Appointment |
 | TA Office Hours | TBD |
