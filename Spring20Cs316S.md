@@ -74,7 +74,83 @@ and so on.
 As this class has a writing flag, students will also be expected to write 
 a significant amount of technical content.
 
+Because the computer security area is so broad, there is no way to cover all
+possible topics during a single semester course. A brief overview of the
+major topics we will cover this semester follow:
+
+### System Security and Memory Safety
+We expect students to understand how C programs are compiled to assembly, 
+and to be able to cross-reference C source code, assembly listing, and 
+GDB output to understand how programs behave, even when their memory safety 
+guarantees have been violated. We expect students to gain some familiarity 
+with a little bit of x86 assembly. We expect students to be able to write 
+basic shellcode.
+
+We expect students to demonstrate the ability to do simple stack buffer
+overflows as well as more advanced techniques such as ROP-based exploits.
+Students will also be generally familiar with other memory corruption, bugs,
+and other exploits used to obtain shell access or otherwise violate
+security mechanisms.
+
+We expect students to be familiar with modern mitigations: generic mitigations 
+like ASLR and DEP; bug-specific mitigations like stack canaries; and variants 
+of CFI. We expect students to know (at least in general terms) how each technique 
+might be implemented; its benefits; its performance overheads; and its limitations.
+
+We will also expose students to new approaches for system security, such as
+the formal verification of the SEL4 micro-kernel.
+
+## Network Security
+We expect students to understand the security properties of modern cryptographic
+protocols such as IPSec and TLS. Students will also need to have a solid 
+understanding of the assumptions behind these properties and how things go
+wrong when these assumptions are violated.
+
+Students will also be expected to understand PKI and demonstrate 
+MITM attacks when a root certificate is compromised. Students
+will demonstrate both in-line MITM for modern DH in TLS 1.2 and 1.3,
+as well as off-line MITM for older TLS 1.2 that used RSA key transport.
+
+Students will also become familiar with attacks against DNS and
+how DNSSEC mitigates these attacks.
+
+Finally, we will expect students to have a working knowledge of web
+security issues including input sanitization, XSS attacks, and 
+so forth. Students will demonstrate proficiency in finding vulnerabilities
+in deployed webservers.
+
+## Mobile Code Security
+
+We expect students to be familiar with the concept of sandboxing
+for permitting the execution of "mobile code" (such as Java
+and JavaScript) and some sandboxing approaches have been 
+more successful than others. Students will implement a software
+sandbox for Python and try to find vulnerabilities in each 
+other's implementations
+
 # Policies
+
+## Attendance
+Attending lectures and keeping up with the readings is crucial 
+for success in CS 361S.
+
+You must not register for another class whose lecture times 
+overlap those of CS 361S, even in part. You must not register 
+for a class section whose time overlaps with those of CS 361S, even in part.
+
+## Office Hours
+Your instructor is an adjunct faculty; that means he is not on campus
+regularly and does not have an office. He will be happy to meet with
+you in person if you wish to schedule such a meeting.
+
+However, it is probably faster and just as effective to schedule 
+a virtual meeting via Google Hangouts, Skype, or some other 
+similar technology. You can also chat with him via Slack.
+
+Your TA will hold regular office hours, listed on the course 
+home page. 
+
+Office hours are the best way to get extended help with the course material. Please come to office hours!
 
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
