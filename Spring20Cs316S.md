@@ -28,7 +28,7 @@
 # Policies
 
 # Calendar
-[Public Google Calendar](https://calendar.google.com/calendar?cid=Y3JpbXNvbnZpc3RhLmNvbV91ZWE2ZGFjNzRwYmZzdm5jZTV0NWJibTltY0Bncm91cC5jYWxlbmRhci5nb29nbGUuY29t)
+[Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
 
 # Labs
 1. [Lab 1](Spring20Cs316sLab1)
