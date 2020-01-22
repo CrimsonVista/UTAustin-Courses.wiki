@@ -100,7 +100,7 @@ might be implemented; its benefits; its performance overheads; and its limitatio
 We will also expose students to new approaches for system security, such as
 the formal verification of the SEL4 micro-kernel.
 
-## Network Security
+### Network Security
 We expect students to understand the security properties of modern cryptographic
 protocols such as IPSec and TLS. Students will also need to have a solid 
 understanding of the assumptions behind these properties and how things go
@@ -119,7 +119,7 @@ security issues including input sanitization, XSS attacks, and
 so forth. Students will demonstrate proficiency in finding vulnerabilities
 in deployed webservers.
 
-## Mobile Code Security
+### Mobile Code/Language Security
 
 We expect students to be familiar with the concept of sandboxing
 for permitting the execution of "mobile code" (such as Java
@@ -129,6 +129,13 @@ sandbox for Python and try to find vulnerabilities in each
 other's implementations
 
 # Policies
+
+## Subject-to-Change
+This is the instructor's first time teaching the course. Large
+portions of this syllabus, including labs, are copied from
+a previous semester. Please
+pay attention for updates, as any number of items may
+need to change throughout the semester.
 
 ## Attendance
 Attending lectures and keeping up with the readings is crucial 
@@ -150,7 +157,80 @@ similar technology. You can also chat with him via Slack.
 Your TA will hold regular office hours, listed on the course 
 home page. 
 
-Office hours are the best way to get extended help with the course material. Please come to office hours!
+Office hours are the best way to get extended help with the course material. 
+Please come to office hours!
+
+## Textbook and Readings
+There is no textbook for this class. Instead, we will read and discuss 
+research papers; these readings are mandatory. These papers are listed 
+in the Google calendar for this class. The date of each reading is
+when it is assigned; you need to read it before the next class and
+come prepared to discuss.
+
+For additional background, you may find some of the following (optional) books useful:
+
+TODO, COMING SOON
+
+## Programming Projects and Written Homework
+There will be six programming assignments and six writing assignments associated
+with them.
+
+You will need to get a github account and create a private repo
+for this course. You need to invite the TA and the professor
+to join the repo, so you will need a "professional" github
+account. You can get this for free by registering for the GitHub
+Student Pack. Please ask if you can't figure this out.
+
+Once you have your account, you need to create a repository
+for your submissions. Please send the professor and the TA
+an email with your github name and your github repository.
+
+Source code for the course will also be made available in
+a class github repository. Details will be provided in individual
+lab write-ups.
+
+Different labs will permit different levels of collaboration.
+Please make sure that you understand what is and is not
+permitted for each lab and ask if you have any questions.
+
+## Exams
+There will be two closed-book, in-class, 75-minute midterm exams. 
+The dates for the midterms are posted on the course calendar.
+Each exam may include any content from the class discussions,
+lecture notes, or assigned readings. They may also include
+questions related to any completed labwork.
+
+There will be no makeups for the midterm exams. If you miss a midterm
+because of a documented medical emergency (and only for this reason), 
+we will substitute your other midterm exam score for the missed midterm. 
+If you miss a midterm for any other reason, you will receive a zero score on that midterm.
+
+You should show up on time to both midterm exams. No one who arrives 
+after the first student who saw the exam has left will be allowed to take the test.
+
+Exams will have assigned seating. Bring your student ID with you. 
+We will take photographs of the class with students in their assigned seats.
+
+Failing to follow instructor directions during an exam will earn an automatic zero on the exam.
+
+## Grading
+The programming projects will count for 40% of your class score. The 
+written homework will count for 25%. The two midterms will count for 15% and 20% 
+of your score—whichever midterm you earned the higher score on will be 
+counted for 20%. We expect to apply the following cutoffs in translating 
+scores to letter grades: A/B cutoff at 85%; B/C cutoff at 76%; C/D cutoff 
+at 67%; and D/F cutoff at 58%. We may adjust these cutoffs (downward) if 
+we determine that some assignments were more difficult than intended. 
+Plus and minus cutoffs will be determined based on score distribution. 
+Participation—in lecture, at office hours, and on Piazza—may affect your 
+final grade at the margin.
+
+You may request a regrade of a programming project, homework, or 
+midterm no later than two weeks after that project, homework, or 
+midterm is handed back. You should do so in writing, by e-mail to the 
+course staff, explaining exactly what errors in grading you identified.
+
+
 
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
