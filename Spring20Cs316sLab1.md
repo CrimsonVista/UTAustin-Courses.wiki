@@ -145,8 +145,8 @@ modified the code to include a simple login with a hard-coded
 set of authorized users. You can get the code you need
 from the class github:
 
-    git clone https://github.com/CrimsonVista/UTAustin-Comp316s-SP2020
-    cd UTAustin-Comp316s-SP2020/labs/lab1/tinypot
+    git clone https://github.com/CrimsonVista/UTAustin-Courses
+    cd UTAustin-Courses/2020sp_cs316s/labs/lab1/tinypot
     
 There are only three files in this path: `tinypot_main.c`,
 `tinypot_process.c`, and `tinypot_process.h`. There is no
