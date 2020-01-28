@@ -1,4 +1,4 @@
-# UT-Austin CS 361s Computer Security
+# UT-Austin CS 361s Network Security and Privacy
 
 |||
 |---|---|
