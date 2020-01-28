@@ -262,7 +262,7 @@ course staff, explaining exactly what errors in grading you identified.
 # Labs
 | Lab | Date Assigned | Date Due |
 | --- | --- | --- |
-| [Lab 1, "1984"](Spring20Cs316sLab1) | 1/22/2020 | 2/5/2020 |
+| [Lab 1, "1984"](Spring20Cs361sLab1) | 1/22/2020 | 2/5/2020 |
 | Lab 2, Code Vulnerabilities #1 | 2/5/2020 | |
 | Lab 3, Code Vulnerabilities #2 | 2/19/2020 | |
 | Lab 4, Web Vulnerabilities | | |
