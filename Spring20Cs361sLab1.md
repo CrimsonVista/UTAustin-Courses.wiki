@@ -272,7 +272,7 @@ work in any size group.
 
 Each submission is individual via github. To submit:
 
-1. Use git to create a patch for `tinycc` using `git show > tinycc.patch` from the `tinycc` repo
+1. Use git to create a patch for `tinycc` using `git diff > tinycc.patch` from the `tinycc` repo
 1. Commit the patch in your class repo under `labs/lab1/tinycc.patch`
 1. Tag your commit using `git tag lab1-1.0`. If you make a change after submission, re-commit and tag with `git tag lab1-1.x` where `x` is one greater than the last submission
 
