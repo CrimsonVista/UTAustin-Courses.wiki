@@ -8,7 +8,7 @@
 | Location: | RLP 0.128 |
 | Slack: | utaustin-cs316s-sp20 |
 | Professor Office Hours | By Appointment |
-| TA Office Hours | TBD |
+| TA Office Hours | Friday 1-2:30pm at TA desk 1 |
 
 
 ***
@@ -193,7 +193,9 @@ come prepared to discuss.
 
 For additional background, you may find some of the following (optional) books useful:
 
-TODO, COMING SOON
+1. [Ross Anderson, Security Engineering 2nd ed.](https://www.cl.cam.ac.uk/~rja14/book.html)
+1. [Handbook of Applied Cryptography](http://cacr.uwaterloo.ca/hac/)
+1. MORE, COMING SOON
 
 ## Programming Projects and Written Homework
 There will be six programming assignments and six writing assignments associated
@@ -259,12 +261,28 @@ course staff, explaining exactly what errors in grading you identified.
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
 
-# Labs
+Sequential Data:
+
+1. 2020-01-22: Intro by TA
+1. 2020-01-27: [Reading 1: Reflections on Trusting Trust](Description:https://www.cs.cmu.edu/~rdriley/487/papers/Thompson_1984_ReflectionsonTrustingTrust.pdf)
+1. 2020-01-29: [Reading 2: Multics Security Evaluation](Description:https://www.acsac.org/2002/papers/classic-multics-orig.pdf)
+1. 2020-02-03: [Reading 3a: Smashing the Stack for Fun an Profit](https://avicoder.me/2016/02/01/smashsatck-revived/) and [Reading 3b: Exploiting Format String Vulnerabilities](https://cs155.stanford.edu/papers/formatstring-1.2.pdf)
+1. 2020-02-05: [Reading 4: Exploit Mitigation Techniques](https://www.openbsd.org/papers/ru13-deraadt/mgp00001.html)
+1. 2020-02-10: [Reading 5: Fuzzing: Art Science and Engineering](https://arxiv.org/pdf/1812.00140.pdf)
+1. 2020-02-12: [Reading 6: Description:How to Build Static Checking Systems Using Orders of Magnitude Less Code](https://web.stanford.edu/~mlfbrown/paper.pdf)
+1. 2020-02-17: [Description:Return-Oriented Programming: Systems, Languages, and Applications](https://www.cs.utexas.edu/~hovav/dist/rop.pdf )
+1. 2020-02-19: [Description:Weird Machines, Exploitability, and Provable Unexploitability](http://www.dullien.net/thomas/weird-machines-exploitability.pdf  )
+1. MORE COMING SOON
+
+# Labs and Writing Assignments
 | Lab | Date Assigned | Date Due |
 | --- | --- | --- |
 | [Lab 1, "1984"](Spring20Cs361sLab1) | 1/22/2020 | 2/5/2020 |
-| Lab 2, Code Vulnerabilities #1 | 2/5/2020 | |
-| Lab 3, Code Vulnerabilities #2 | 2/19/2020 | |
+| [Lab 1wr - "Evil Inc."](Spring20Cs361sLab1wr) | 2/5/2020 | 3/11/2020 |
+| Lab 2, Code Vulnerabilities #1 | 2/5/2020 | 2/19/2020 |
+| Lab 2wr - TODO | 2/19/2020 | 3/11/2020 |
+| Lab 3, Code Vulnerabilities #2 | 2/19/2020 | 3/4/2020 |
+| Lab 3wr - TODO | 3/4/2020 | 3/11/2020 |
 | Lab 4, Web Vulnerabilities | | |
 | Lab 5, TLS MITM | | |
 | Lab 6, Mobile Code Sandboxes | | |
