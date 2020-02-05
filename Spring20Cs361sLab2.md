@@ -6,7 +6,7 @@
 | Due      | 2/19/2020 |
 | Points   | 100 |
 
-==Goal==
+# Goal
 
 The goal of this assignment is to gain hands-on experience with the effect of buffer overflow and format string bugs. Your work in this project will be done in an emulated 32-bit x86 machine. In our experiments, we will run a recent release of NetBSD, one of a family of operating systems based on BSD Unix. We have supplied a virtual machine image of a NetBSD/x86 machine, in OVA format, that you can run using VMware Workstation Player or VirtualBox. (Note that your computer probably has an x86 chip, too, but it runs in 64-bit mode, whereas the VM ensures that this project will run in 32-bit mode.)
 
@@ -73,12 +73,7 @@ The virtual machine has two accounts, root and user. The root account's password
 
 While you can interact with the VM through the console, you will probably have a better experience if you SSH into it from your physical host computer. Expose port 22 on the VM to the host and SSH into it. You can make multiple SSH connections simultaneously.
 
-To get started on the project, log in as user and download and decompress the project tarball:
-
-    ftp https://www.cs.utexas.edu/~hovav/proj1/pp1.tar.gz
-    tar xzvf pp1.tar.gz
-
-The pp1/ directory should now have the targets and exploit starter code. Good luck!
+As a reminder, the class repo has the code you need to get started under `2020_sp316s/labs/lab2`.
 
 To shut down the virtual type "poweroff" as root.
 
