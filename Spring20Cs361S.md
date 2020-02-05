@@ -256,7 +256,12 @@ midterm no later than two weeks after that project, homework, or
 midterm is handed back. You should do so in writing, by e-mail to the 
 course staff, explaining exactly what errors in grading you identified.
 
+## Late Submissions
 
+All students have 10 late submission days that can be used on any lab
+or on any writing assignment. There is no penalty on assignments 
+submitted late that use these days. Otherwise, an assignment submitted
+late will receive no credit.
 
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
