@@ -6,7 +6,7 @@
 | Due      | 3/11/2020 |
 | Points   | 50 |
 
-==Description==
+## Description
 
 You've experimented with writing an evil compiler as part of [lab 1](Spring20Cs361sLab1). You should have picked up on the fact that, even if a compiler's code is clean, it can be corrupted by an evil compiler binary. The "bad" code need not be anywhere on the machine in any kind of source form. The bootstrapping problem is very serious and very powerful (from an attacker's perspective). 
 
