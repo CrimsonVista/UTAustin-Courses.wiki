@@ -1,4 +1,4 @@
-=Lab 1 Writing Assignment=
+# Lab 1 Writing Assignment
 
 |||
 |---|---|
@@ -23,7 +23,7 @@ Noted above, you may decide that other vulnerabilities are necessary for pulling
 
 Finally, this must be a *persuasive* paper. This is an actual hacker company today called [Evil Corp](https://www.reuters.com/article/us-usa-britain-cyber/u-s-cracks-down-on-russian-evil-corp-hackers-after-100-mln-spree-idUSKBN1Y91KR). For purposes of this paper, assume that Evil Corp's upper management is the audience, and you are persuading them to develop and deploy your attack. While in real life Evil Corp's primary motive appears to be money, you can assume for your paper that they may feel like pursuing whatever motive you have assigned to them.
 
-==Requirements==
+## Requirements
 
 Your paper must adhere to the following requirements:
 
@@ -32,7 +32,7 @@ Your paper must adhere to the following requirements:
 1. Is at least 1250 words (between 2-3 pages single spaced)
 1. If outside citations are necessary for your persuasive argument,  include an appropriate bibliography (not included in word count)
 
-==Submission and Grading==
+## Submission and Grading
 
 Submit by sending to the TA and professor by email. Submissions are due by 11:59 on March 11. Grading will be as follows:
 
