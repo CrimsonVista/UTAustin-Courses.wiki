@@ -279,7 +279,7 @@ Sequential Data:
 | --- | --- | --- |
 | [Lab 1, "1984"](Spring20Cs361sLab1) | 1/22/2020 | 2/5/2020 |
 | [Lab 1wr - "Evil Inc."](Spring20Cs361sLab1wr) | 2/5/2020 | 3/11/2020 |
-| Lab 2, Code Vulnerabilities #1 | 2/5/2020 | 2/19/2020 |
+| [Lab 2, Code Vulnerabilities #1](Spring20Cs361sLab2) | 2/5/2020 | 2/19/2020 |
 | Lab 2wr - TODO | 2/19/2020 | 3/11/2020 |
 | Lab 3, Code Vulnerabilities #2 | 2/19/2020 | 3/4/2020 |
 | Lab 3wr - TODO | 3/4/2020 | 3/11/2020 |
