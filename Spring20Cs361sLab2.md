@@ -16,6 +16,8 @@ We have supplied you with shellcode (in `2020_cs316s/labs/lab2/shellcode.h`) tha
 
 The skeletons for sploit1 and sploit2 are provided as sploit1.c and sploit2.c. Note that correct solutions for the exploit programs can be very short, so there is no need to write a lot of code here.
 
+*WARNING!* Although we are encouraging you to read the paper on buffer overflows as helpful background for this assignment, the buffer overflow necessary here cannot be done exactly as described in the paper. As you may remember from class, it is common to make the STACK NOT EXECUTABLE and that is the case here. If you try to execute in an arbitrary location, you will find that the system segfaults and fails. The target code (both `target1` and `target2`) allocate space for a buffer that is *EXPLICITLY MARKED AS EXECUTABLE*. So you will have to have your over-written return address jump within this memory. This is important, so please make sure that you understand it. This is described in a bit more detail in the Hints section below.
+
 ## Collaboration
 
 You may work together in pairs on this assignment. However, there are a number of students that have created buffer overflows before and many that have not. If you have written a buffer overflow before, and are working in a pair, you must make an attempt to work with a student that has not done this type of thing before. The staff reserve the right to break up and assign pairs to even out experience levels in the class.
@@ -38,7 +40,7 @@ The download tarball includes a Makefile that specifies how to build the targets
 
 The Makefile also provides a "make pipes" command that will create named pipes /tmp/t1pipe and /tmp/t2pipe. The targets will wait to read a command from the pipe. Your exploit will write a command to the pipe, which will be received and processed by the target. (It is a property of named pipes, also called FIFOs, that a reader will block until a writer arrives, and a writer will block until a reader arrives.) You may need to rerun make pipes each time you restart the x86 virtual machine.
 
-You should not run the targets directly. Instead, run them through the run-target wrapper. The run-target wrapper will ask for two arguments. The first is either 1 to run target1 or 2 to run target2. The second will be a four-digit ID that we will supply each of you. Make sure always to use the same, correct ID; this will ensure that addresses for stack variables remain consistent each time you examine your target, making your exploits reliable and repeatable. If you work with a partner, you may use either of your two four-digit IDs.
+You should not run the targets directly. Instead, run them through the run-target wrapper. The run-target wrapper will ask for two arguments. The first is either 1 to run target1 or 2 to run target2. The second will be a four-digit ID based on your texas EID. Your four-digit ID is the last four digits of your EID if your EID is more than four digits. Otherwise, it is your EID with as many left-flush 0's as necessary to make it four digits. Make sure always to use the same, correct ID; this will ensure that addresses for stack variables remain consistent each time you examine your target, making your exploits reliable and repeatable. If you work with a partner, you may use either of your two four-digit IDs.
 
 ## The Exploits
 
@@ -54,6 +56,8 @@ If you successfully exploit a target, you should be able to type commands like l
 
 Read Aleph One’s “Smashing the Stack for Fun and Profit.” Carefully. Also read the class lecture notes — have a good understanding of what happens to the stack, program counter, and relevant registers before and after a function call. It will be helpful to have a solid understanding of the basic buffer overflow exploits before reading the more advanced exploits.
 
+Please note, however, that you cannot implement Aleph's attack exactly as described. You will be working around a non-executable stack. Only the original command buffer that is read in from your `sploit` command is marked as executable. You must jump to code within this region. Importantly, exactly where this memory is will depend on your 4-digit code. So please make sure you use the same 4-digit code, or your attack will stop working.
+
 GDB is your best friend in this assignment, particularly to understand what's going on. Specifically, note the “disassemble” and “nexti” commands. You may find the “x” command useful to examine memory (and the different ways you can print the contents such as /a or /i after x). The "info register" command is helpful in printing out the contents of registers.
 
 A useful way to run gdb is to connect to the target after it has been executed by the run-target wrapper.
@@ -66,7 +70,7 @@ Aleph One gives code that calculates addresses on the target’s stack based on 
 
 You must therefore hard-code target stack locations in your exploits. You should not use a function such as get_sp() in the exploits you hand in.
 
-=Getting Started=
+# Getting Started 
 Download the Box virtual machine, [box.ova](https://www.cs.utexas.edu/~hovav/proj1/box.ova) (warning: 590 MB!). Import the virtual machine into VMware or VirtualBox and run it.
 
 The virtual machine has two accounts, root and user. The root account's password is "root" (without the quotes); the user account's password is "user" (again without the quotes). You will do most of your work as user, but remember that you can use the pkgin tool to install additional software if you log in as root.
