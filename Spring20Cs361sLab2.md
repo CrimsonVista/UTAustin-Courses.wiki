@@ -64,6 +64,34 @@ A useful way to run gdb is to connect to the target after it has been executed b
 
 Start early. Theoretical knowledge of exploits does not readily translate into the ability to write working exploits. The first target is relatively simple and the other problems are quite a bit more complicated.
 
+### Special suggestions for format bug
+
+The format string bug part of the lab is considerably trickier than the buffer overflow and you should start as soon as possible. The paper about the bug has everything you need, but a few critical components are not explained very well. In particular, 90% of the paper is about the "format string" being on the stack. Your format string is not on the stack because it's in the global data structure `cmdbuf` (globals are not on the stack).
+
+You need to read section 6.4 of the format bug paper entitled, "Format strings within the heap." This applies specifically to this assignment. Unfortunately, this section is very short and scant on details. The key sentence is, "...we do not access those addresses from the format string itself, but from the target buffer." What does this mean?
+
+Let's make sure we understand what's going on.
+
+1. We have our RWX memory in `cmdbuf`
+1. Within the `cmdbuf` is the evil format string we sent
+1. The usual approach to these attacks is to adjust the stack pointer until it gets back to the format string on the stack
+1. But the `cmdbuf` (format string) isn't on the stack.
+1. So instead, we will read from the `buf` that `cmdbuf` is being *copied into*.
+
+How can we do that last step, you might ask? The answer is in how these format bugs work *at all*. In Section 2.5 of the paper, it states, "The format function now parses the format string ‘A’, by reading a character a time..." Please note the "a character at a time" part. 
+
+When doing an `snprintf` function, the data is being copied from `cmdbuf` to `buf` one character at a time. That means that if you write some addresses into `buf` at the beginning of the format string you can read from them later by advancing the stack pointer to buf.
+
+This is probably very confusing to some of you. I highly recommend some or all of the following:
+
+1. Read the paper. Read it over and over. If you don't understand it, ask for help on Slack.
+1. For rapid testing, modify your `target2.c` to not read from the pipe and, instead, hard-code format strings you want to try (switch back to the class-default file when you've got it figured out).
+1. Try all kinds of format strings to test out different parts of the paper
+1. Do NOT try a memory read (`%s`) or write (`%n`) without first getting the address. That is try a format string with `%08x` *first*, verify that it is the address you want to read from or write to, and then replace the `%08x` with the `%s` or `%n`
+1. You will need to use both testing/exploratory format strings AND GDB to get a clear picture of what's going on
+1. Disassembly is especially helpful here for seeing what is going onto the stack and where
+1. Your nop slide will be more important in this phase because using `%n` to write is less precise for low numbers. For example, if your `cmdbuf` is at an address that ends in `00` you may struggle to jump exactly there. Buf if your `cmdbuf` is filled with nops followed by the shell code, it won't matter
+
 ## Warnings
 
 Aleph One gives code that calculates addresses on the target’s stack based on addresses on the exploit’s stack. Addresses on the exploit’s stack can change based on how the exploit is executed (working directory, arguments, environment, etc.); in our testing, we do not guarantee to execute your exploits as bash does.
