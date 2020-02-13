@@ -111,7 +111,7 @@ To shut down the virtual type "poweroff" as root.
 
 ## Submisson
 
-Each submission is individual via github. To submit:
+Submissions are per-team. To submit:
 
 1. Create a subdirectory in your github repository called `labs/lab2`. This should be the same repo that you used in the first lab.
 1. Add a file called `labs/lab2/ID.txt` that contains either one line (if you worked by yourself) or two lines (if you worked with a partner), each in the following format: ProjID EID FirstName LastName. Here ProjID is the four-digit ID that you were assigned over e-mail. If you worked with a partner, make sure the that ProjID that you used in developing your sploits is on the first line, and the other ProjID is on the second line.
@@ -120,4 +120,5 @@ Each submission is individual via github. To submit:
 
 Your submission will be graded as follows:
 
-TODO. Coming Soon.
+50 points for the buffer overflow
+50 points for the format string bug
