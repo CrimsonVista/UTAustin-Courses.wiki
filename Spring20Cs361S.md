@@ -285,9 +285,9 @@ Sequential Data:
 | [Lab 1, "1984"](Spring20Cs361sLab1) | 1/22/2020 | 2/5/2020 |
 | [Lab 1wr - "Evil Inc."](Spring20Cs361sLab1wr) | 2/5/2020 | 3/11/2020 |
 | [Lab 2, Code Vulnerabilities #1](Spring20Cs361sLab2) | 2/5/2020 | 2/19/2020 |
-| Lab 2wr - TODO | 2/19/2020 | 3/11/2020 |
-| Lab 3, Code Vulnerabilities #2 | 2/19/2020 | 3/4/2020 |
-| Lab 3wr - TODO | 3/4/2020 | 3/11/2020 |
+| [Lab 2wr - "CVE Report"](Spring20Cs361sLab2wr) | 2/19/2020 | 3/11/2020 |
+| [Lab 3, Code Vulnerabilities #2](Spring20Cs361sLab3) | 2/19/2020 | 3/4/2020 |
+| In-class Essay for Midterm 1 | 3/11/2020 | 3/11/2020 |
 | Lab 4, Web Vulnerabilities | | |
 | Lab 5, TLS MITM | | |
 | Lab 6, Mobile Code Sandboxes | | |
