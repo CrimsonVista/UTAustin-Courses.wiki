@@ -7,7 +7,7 @@
 | Class Times: | Mondays/Wednesdays at 2pm |
 | Location: | RLP 0.128 |
 | Slack: | utaustin-cs316s-sp20 |
-| Professor Office Hours | By Appointment |
+| Professor Office Hours | Immediately after class in the classroom and video-chat By Appointment |
 | TA Office Hours | Friday 1-2:30pm at TA desk 1 |
 
 
