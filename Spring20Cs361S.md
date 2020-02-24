@@ -263,6 +263,9 @@ or on any writing assignment. There is no penalty on assignments
 submitted late that use these days. Otherwise, an assignment submitted
 late will receive no credit.
 
+Late days are calculated based on school days. Weekends and holidays
+do not count against your total.
+
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
 
