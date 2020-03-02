@@ -293,6 +293,8 @@ Sequential Data:
 1. 2020-02-12: [Reading 6: Description:How to Build Static Checking Systems Using Orders of Magnitude Less Code](https://web.stanford.edu/~mlfbrown/paper.pdf)
 1. 2020-02-17: [Description:Return-Oriented Programming: Systems, Languages, and Applications](https://www.cs.utexas.edu/~hovav/dist/rop.pdf )
 1. 2020-02-19: [Description:Weird Machines, Exploitability, and Provable Unexploitability](http://www.dullien.net/thomas/weird-machines-exploitability.pdf  )
+1. Reading 9
+1. 2020-03-02: [Reading 10a: seL4: Formal Verification of an OS Kernel](http://www.cse.unsw.edu.au/~kleing/papers/sosp09.pdf) and [Reading 10b: An Overview of the Verification of the seL4 Mirokernel](https://www21.in.tum.de/teaching/proof21/SS18/files/14-final.pdf)
 1. MORE COMING SOON
 
 # Labs and Writing Assignments
