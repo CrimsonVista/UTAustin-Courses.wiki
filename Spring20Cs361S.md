@@ -220,11 +220,24 @@ Please make sure that you understand what is and is not
 permitted for each lab and ask if you have any questions.
 
 ## Exams
-There will be two closed-book, in-class, 75-minute midterm exams. 
-The dates for the midterms are posted on the course calendar.
-Each exam may include any content from the class discussions,
-lecture notes, or assigned readings. They may also include
-questions related to any completed labwork.
+There will be two in-class, midterm exams. The dates for these exams
+are posed on the course calendar. Exams are open-book and open-notes;
+however, you may not speak to any other students. Any indication of
+communication, including electronic communications such as email,
+text, or chat, will result in a 0 on the exam. This policy will be
+enforced regardless of whether or not the communication included 
+any content related to the test. The professor and the TA will
+be checking monitoring student screens to enforce this requirement.
+
+Exams will have a very small portion of short-answer questions followed
+by an essay. We have created the exam such that the short-answer questions
+should take no longer than 15 minutes and the essay should take no longer than an hour.
+A sample midterm is posted [here](Spring20Cs361SMidtermSample).
+
+Note that for the essay question, there are several questions listed. You
+should pick ONE question from the list and answer it. Essays will draw from
+the assigned readings while the short answer questions will refer to the lab
+work.
 
 There will be no makeups for the midterm exams. If you miss a midterm
 because of a documented medical emergency (and only for this reason), 
