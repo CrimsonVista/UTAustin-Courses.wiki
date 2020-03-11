@@ -34,7 +34,7 @@ Your paper must adhere to the following requirements:
 
 ## Submission and Grading
 
-Submit by sending to the TA and professor by email. Submissions are due by 11:59 on March 11. Grading will be as follows:
+Submit this assignment through Canvas. Submissions are due by 11:59 on March 11. Grading will be as follows:
 
 1. 50% for a well-described technical attack
 1. 25% for persuasive argument
