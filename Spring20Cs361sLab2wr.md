@@ -31,7 +31,7 @@ Your paper must adhere to the following requirements:
 
 ## Submission and Grading
 
-Submit by sending to the TA and professor by email. Submissions are due by 11:59 on March 11. Grading will be as follows:
+Submit through Canvas. Submissions are due by 11:59 on March 11. Grading will be as follows:
 
 1. 15% for describing the key components of the attack
 1. 15% for describing key defenses that were circumvented
