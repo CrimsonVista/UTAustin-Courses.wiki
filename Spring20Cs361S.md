@@ -1,14 +1,16 @@
 # UT-Austin CS 361s Network Security and Privacy
 
+## UNDER COVID-19 CONSTRUCTION. CHECK BACK REGULARLY FOR UPDATES
+
 |||
 |---|---|
 | Instructor: | Seth James Nielson (sethjn@cs.utexas.edu) |
 | TA: | Wangyang Li (wangyangli@utexas.edu) |
 | Class Times: | Mondays/Wednesdays at 2pm |
-| Location: | RLP 0.128 |
+| Location: | Zoom (See Slack for Details) |
 | Slack: | utaustin-cs316s-sp20 |
-| Professor Office Hours | Immediately after class in the classroom and video-chat By Appointment |
-| TA Office Hours | Friday 1-2:30pm at TA desk 1 |
+| Professor Office Hours | Immediately after class and by appointment |
+| TA Office Hours | Friday 1-2:30pm |
 
 
 ***
@@ -22,6 +24,8 @@
 1. Resources
 
 # Overview
+
+*NOTE:* This webpage was largely generated before the COVID-19 outbreak. While it is being updated as quickly as possible, please be patient with ongoing changes. Information on Slack is more up-to-date.
 
 In this course, we will learn about core concepts that are crucial in modern network security and privacy. In particular, by the end of this course, students will have a good grasp of basic security concepts as they relate to computer systems and the networks that interconnect them.
 
@@ -220,6 +224,11 @@ Please make sure that you understand what is and is not
 permitted for each lab and ask if you have any questions.
 
 ## Exams
+
+*NOTE* Because of the COVID-19 Quarantine, we are cancelling the
+second midterm. We may ask for a paper submission instead. Please
+stay tuned for details.
+
 There will be two in-class, midterm exams. The dates for these exams
 are posed on the course calendar. Exams are open-book and open-notes;
 however, you may not speak to any other students. Any indication of
@@ -253,10 +262,12 @@ We will take photographs of the class with students in their assigned seats.
 Failing to follow instructor directions during an exam will earn an automatic zero on the exam.
 
 ## Grading
-The programming projects will count for 40% of your class score. The 
-written homework will count for 25%. The two midterms will count for 15% and 20% 
-of your score—whichever midterm you earned the higher score on will be 
-counted for 20%. We expect to apply the following cutoffs in translating 
+
+*NOTE* This section has been updated because of the COVID-19 Quarantine.
+
+The programming projects will count for 60% of your class score. The 
+written homework will count for 25%. The one remaining midterm will count for 15%
+of your score. We expect to apply the following cutoffs in translating 
 scores to letter grades: A/B cutoff at 85%; B/C cutoff at 76%; C/D cutoff 
 at 67%; and D/F cutoff at 58%. We may adjust these cutoffs (downward) if 
 we determine that some assignments were more difficult than intended. 
@@ -271,6 +282,9 @@ course staff, explaining exactly what errors in grading you identified.
 
 ## Late Submissions
 
+*NOTE* This section has been updated because of COVID19 Quarantine.
+
+_For all work assigned before March 30:_
 All students have 10 late submission days that can be used on any lab
 or on any writing assignment. There is no penalty on assignments 
 submitted late that use these days. Otherwise, an assignment submitted
@@ -278,6 +292,17 @@ late will receive no credit.
 
 Late days are calculated based on school days. Weekends and holidays
 do not count against your total.
+
+_For all work assigned after March 30:_
+
+Any work submitted after a due date will be worth 80%. The professor
+may adjust due dates should the class require more time for learning
+the concepts.
+
+While there is 
+no final exam for this class, the university-assigned date for the
+final exam, if there was one, is the last day that any work can be
+submitted for grading.
 
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
@@ -295,7 +320,6 @@ Sequential Data:
 1. 2020-02-19: [Description:Weird Machines, Exploitability, and Provable Unexploitability](http://www.dullien.net/thomas/weird-machines-exploitability.pdf  )
 1. Reading 9
 1. 2020-03-02: [Reading 10a: seL4: Formal Verification of an OS Kernel](http://www.cse.unsw.edu.au/~kleing/papers/sosp09.pdf) and [Reading 10b: An Overview of the Verification of the seL4 Mirokernel](https://www21.in.tum.de/teaching/proof21/SS18/files/14-final.pdf)
-1. MORE COMING SOON
 
 # Labs and Writing Assignments
 | Lab | Date Assigned | Date Due |
@@ -306,8 +330,8 @@ Sequential Data:
 | [Lab 2wr - "CVE Report"](Spring20Cs361sLab2wr) | 2/19/2020 | 3/11/2020 |
 | [Lab 3, Code Vulnerabilities #2](Spring20Cs361sLab3) | 2/19/2020 | 3/4/2020 |
 | In-class Essay for Midterm 1 | 3/11/2020 | 3/11/2020 |
-| Lab 4, Web Vulnerabilities | | |
-| Lab 5, TLS MITM | | |
-| Lab 6, Mobile Code Sandboxes | | |
+| [Lab 4, TLS MITM](Spring20Cs361sLab4) | 3/30/2020 | 4/15/2020 |
+| Lab 5, TBA | | |
+| Lab 6, TBA | | |
 
 # Resources
