@@ -38,8 +38,16 @@ There is no pre-configured virtual machine image. You will need to install Virtu
 1. install vbox add ons for screen resizing, drag and drop
 1. sudo apt install git
 1. use git/ssh/drag and drop to get files onto system
+1. sudo apt install python3-pip
+1. sudo apt install openssh-server, wget
+1. pip install cryptography, scapy
 
 This page will be updated with additional instructions. We will be providing a framework for classroom interaction and communications, as well as a shell file for the TLS visibility program.
 
 This lab and the associated in-class learning experiences will be in Python 3.
-sudo apt install python3-pip
+
+## Reading Assignments
+
+The following reading assignments are helpful for the lab and what we will discuss in class.
+
+1. [RFC 5246](https://tools.ietf.org/html/rfc5246)
