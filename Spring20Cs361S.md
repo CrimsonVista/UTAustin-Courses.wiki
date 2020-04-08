@@ -335,3 +335,5 @@ Sequential Data:
 | Lab 6, TBA | | |
 
 # Resources
+
+1. [The Virtual Network Classroom](VirtualNetworkClassroom)
