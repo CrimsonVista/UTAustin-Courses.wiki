@@ -153,3 +153,13 @@ You can also tap your own server:
     >>> tap test1
 
 And then watch the traffic on wireshark!
+
+## Warnings
+
+Look, this project was put together in a few weekends. The code is weak, there are debug statements all over the place, and the functionality isn't even finished.
+
+1. If you get stuck, just quit and try again
+1. Sometimes it hangs on connect. Just ctrl-c and try again
+1. If debug data has filled your screen, hit enter to get a clear `>>>` prompt
+1. There is no command yet to STOP serving or STOP connecting. Unfortunately, you just have to quit
+1. Still in development so watch for changes
