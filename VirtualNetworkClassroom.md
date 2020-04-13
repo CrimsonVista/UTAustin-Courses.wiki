@@ -163,3 +163,58 @@ Look, this project was put together in a few weekends. The code is weak, there a
 1. If debug data has filled your screen, hit enter to get a clear `>>>` prompt
 1. There is no command yet to STOP serving or STOP connecting. Unfortunately, you just have to quit
 1. Still in development so watch for changes
+
+## Visualization
+
+For those that like images, here is an ASCII-art representation of what's going on here. Here is a depiction of the initial connections between the hub and spokes. Can you see why they're called "hub" and "spoke"?
+
+    --------------------------                                       ---------------------------
+    | Student A VM           |                                       | Student B VM            |
+    |                        |                                       |                         |
+    |       spoke            |                                       |          spoke          |
+    --------------------------                                       ---------------------------
+              |                                                                   |
+              |                                                                   |
+              |                                                                   |
+              |                  ----------------------------------               |
+              |                  | crimsonvista.net               |               |
+              |                  |                                |               |
+              |----------------->|   hub (crimsonvista.net:34150) |<--------------|
+                                 ----------------------------------
+
+Student B set's up a web server on 8888. Student B tells the spoke to "listen 8888 b_webserver". This instructs the spoke to be willing to forward information to local port 8888 (on the VM) but also instructs the hub to advertise this (including the helpful name 'b_webserver').
+
+
+    --------------------------                                       ---------------------------
+    | Student A VM           |                                       | Student B VM            |
+    |                        |                                       |    +-->webserver (:8888)|
+    |       spoke            |                                       |  spoke                  |
+    --------------------------                                       ---------------------------
+              |                                                                   |
+              |                                                                   |
+              |                                                                   |
+              |                  ----------------------------------               |
+              |                  | crimsonvista.net               |               |
+              |                  |                                |               |
+              |----------------->|   hub (crimsonvista.net:34150) |<--------------|
+                                 | SERVERS:                       |
+                                 | * Student B: 8888 (b_webserver)|
+                                 ----------------------------------
+
+Now, Student A, after learning about this server, creates a connection to the webserver. She does this by picking a random port, 9876, and then instructing the spoke to "forward 9876 b_webserver", which tells it to forward traffic sent to localhost port 9876 to b_webserver. Next, she uses some client program, such as wget, to connect to localhost:9876. The spoke forwards the requests from wget through the hub to the webserver hosted by Student B.
+
+    --------------------------                                       ---------------------------
+    | Student A VM           |                                       | Student B VM            |
+    |   wget (localhost:9876 |                                       |    +-->webserver (:8888)|
+    |    +---> spoke (:9876) |                                       |  spoke <...             |
+    ------------:-------------                                       ------------:--------------
+              | :                                                                :|
+              | :                                                                :|
+              | :                                                                :|
+              | :                ----------------------------------              :|
+              | :                | crimsonvista.net               |              :|
+              | :...............>|                                |..............:|
+              |----------------->|   hub (crimsonvista.net:34150) |<--------------|
+                                 | SERVERS:                       |
+                                 | * Student B: 8888 (b_webserver)|
+                                 ----------------------------------
