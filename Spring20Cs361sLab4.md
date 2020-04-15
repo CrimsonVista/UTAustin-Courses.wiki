@@ -284,8 +284,8 @@ Let's start our learning with regular HTTP proxying. You've already run an HTTP 
 I will setup a web proxy over the Hub and Spoke system as `prof_mitm1`. Please setup wget to forward through it. This will take a couple of steps:
 
 1. Setup a forward over Hub and Spoke. (e.g., `forward 9876 prof_mitm`)
-1. Configure wget to use your hub and spoke forward as the HTTP proxy (e.g., `export http_proxy 127.0.0.1:9876`)
-1. Configure wget to use your hub and spoke forward as the HTTPS proxy (e.g., `export https_proxy 127.0.0.1:9876`)
+1. Configure wget to use your hub and spoke forward as the HTTP proxy (e.g., `export http_proxy=127.0.0.1:9876`)
+1. Configure wget to use your hub and spoke forward as the HTTPS proxy (e.g., `export https_proxy=127.0.0.1:9876`)
 
 You're setting up the FORWARD as the HTTP proxy. The real proxy is on my machine but the hub/spoke system will forward everything wget sends to it.
 
