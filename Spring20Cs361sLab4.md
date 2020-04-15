@@ -268,3 +268,72 @@ We changed it to go through hub and spoke
     http_proxy_student.py (on 8888) -----> example.com
 
 Now, you can observe the traffic between wget and http_proxy_student.py. What do you observe?
+
+## In Class Experience 2: HTTP Proxy and HTTPS Proxy
+
+Now that you've experienced sending and receiving data over the network, and tapping that data, let's talk about using cryptography to secure communications between two parties. The communications between the two:
+
+1. Will be confidential; no one else can read them
+2. Will be authenticated; no one else can forge them
+3. Will have integrity; no one can undetectably change them en-route
+
+These policies will be enforced even in the presence of a "man in the middle" (MITM). A MITM is an attacker that can intercept, drop, or even modify messages as they go between one party and another. The two parties are generally unaware of the MITM's presence.
+
+Let's start our learning with regular HTTP proxying. You've already run an HTTP proxy in the previous experience. But let's review.
+
+I will setup a web proxy over the Hub and Spoke system as `prof_mitm1`. Please setup wget to forward through it. This will take a couple of steps:
+
+1. Setup a forward over Hub and Spoke. (e.g., `forward 9876 prof_mitm`)
+1. Configure wget to use your hub and spoke forward as the HTTP proxy (e.g., `export http_proxy 127.0.0.1:9876`)
+1. Configure wget to use your hub and spoke forward as the HTTPS proxy (e.g., `export https_proxy 127.0.0.1:9876`)
+
+You're setting up the FORWARD as the HTTP proxy. The real proxy is on my machine but the hub/spoke system will forward everything wget sends to it.
+
+Now, setup a tap and make sure you have wireshark running.
+
+1. On your spoke `tap prof_mitm`
+1. Make sure you've created a fifo pipe at `/tmp/dump1.pcap` (`mkfifo /tmp/dump1.pcap`)
+1. Run wireshark using the pipe as the input (`wireshark -k -i /tmp/dump1.pcap`)
+
+It is possible when tapping to get wireshark out of sync with the tap. Wireshark has to have the header and if it doesn't see it, it will freak out. If this happens, "reset" wireshark's data using the following commands
+
+1. `set_tap_sink made_up_filename`
+1. `set_tap_sink /tmp/dump1.pcap`
+
+Now, ANY files flowing from or to my web proxy will be shown in your wireshark.
+
+You can generate your own traffic by using wget to download a webfile. 
+
+1. `wget http://example.com`
+1. `wget https://example.com`
+
+Take a look at the traffic from these two connections. Can you see what's different?
+
+In the HTTP proxying, what data was sent to the Proxy? Well, it's pretty much just a regular GET request. How does the proxy know what to do with it?
+
+The HTTP GET request typically has a header field called `host` that indicates the end-host. It looks like this:
+
+    GET / HTTP/1.1
+    Host: www.example.com
+
+When the proxy receives this request, it uses the Host field to know where to send the actual data.
+
+With HTTPS, however, even the GET message is meant to be confidential (and otherwise secured). So, in the HTTPS proxying, you will see that it sends an HTTP CONNECT request. This request is used for establishing the connection only.
+
+Once the connection is established, the client and server begin the TLS handshake. In TLS 1.2:
+
+1. Client sends a "client hello"
+1. Server sends "Server Hello", "Certificate", "Key Share", and "Server Done"
+1. Client sends "Key Share", "Cipher Spec Change", "Finished"
+1. Server sends "Cipher Spec Change", "Finished"
+
+This exchange creates a confidential, authenticated, and integrous channel even if there is a MITM, as there is in this case. The MITM cannot read the encrypted data sent after the handshake, even though it observed the whole handshake.
+
+How does this work.
+
+1. The server's certificate cannot be forged by the MITM so long as the client correctly verifies it
+1. The server sends a DH public key SIGNED by its certificate that cannot be forged
+
+The Client's DH public key could be forged (creating a fake connection between the MITM and the server), but the client is usually authenticated after the fact (e.g.,  client login).
+
+But the Client's DH public key aside, the client and server use DH to create a secret key between them. This key agreement protocol does not reveal the derived key, even to an eavesdropper.
