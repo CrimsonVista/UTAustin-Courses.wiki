@@ -330,7 +330,7 @@ Sequential Data:
 | [Lab 2wr - "CVE Report"](Spring20Cs361sLab2wr) | 2/19/2020 | 3/11/2020 |
 | [Lab 3, Code Vulnerabilities #2](Spring20Cs361sLab3) | 2/19/2020 | 3/4/2020 |
 | In-class Essay for Midterm 1 | 3/11/2020 | 3/11/2020 |
-| [Lab 4, TLS MITM](Spring20Cs361sLab4) | 3/30/2020 | 4/15/2020 |
+| [Lab 4, TLS MITM](Spring20Cs361sLab4) | 3/30/2020 | 4/27/2020 |
 | Lab 5, TBA | | |
 | Lab 6, TBA | | |
 
