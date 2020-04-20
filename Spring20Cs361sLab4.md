@@ -337,3 +337,150 @@ How does this work.
 The Client's DH public key could be forged (creating a fake connection between the MITM and the server), but the client is usually authenticated after the fact (e.g.,  client login).
 
 But the Client's DH public key aside, the client and server use DH to create a secret key between them. This key agreement protocol does not reveal the derived key, even to an eavesdropper.
+
+## The MITM Shell
+
+We have already provided you a shell file for your MITM project. The provided python file can already handle HTTP and HTTPS proxying WITHOUT TLS visibility (no TLS packets are decrypted). Your assignment is to modify it to be able to decrypt and forge intercepted packets.
+
+The shell file also includes some instructions for stub functions/methods that you need to fill in. 
+
+This section provides a quick overview of the provided code and the stubs.
+
+First, let's talk about the networking. You have already created some sockets in Python, so you know the most basic way of creating sockets and using them to send/receive data. If you look through this file, there's not a socket to be found. Why is that?
+
+If you remember, sockets are typically "blocking". That is, an `accept()` call blocks until new connections arrive. Or, `recv()` blocks until data is ready. If we wrote this code using sockets in blocking mode, we would have to use threads, or an equivalent, in order to make the code no get "stuck".
+
+Sockets can also be opened in a non-blocking mode. In this mode, `accept()` doesn't block, but even still, how do you know when to accept and not accept? For an "event loop", many programmers use something called `select`. This mechanism allows the programmer to know when data is ready. Once ready, the non-blocking calls are executed.
+
+But whether threads or `select` is used, it's a bit complicated to write.
+
+So instead, we will use Python3's `asyncio` module. This module uses non-blocking sockets and `select` internally, but wraps it into a very nice event-loop API.
+
+The `asyncio` module's more recent approach to network communication is to create asynchronous streams. I'm still not as familiar with those, so I'm using the older `Protocol` approach. The basic idea is that, instead of writing a handler for a socket's read/write, you create a `Protocol` class that implements the following methods:
+
+    connection_made(self, transport):
+
+    data_received(self, data):
+
+    connection_lost(self, reason=None):
+
+Once the class is defined, it is passed to the Event Loop for either a Server (listening on a socket) or an Outbound Connection (on an outbound socket). Once the TCP connection is established, `connection_made` is called. When the TCP connection closes, `connection_lost` is called. In between, any time data is received, it is passed to the class through `data_received`. Outbound data can be sent using `transport.write`, where `transport` is passed as an argument to the class during `connection_made`.
+
+All-in-all, I think it's straight-forward. You can see some more documentation (here)[https://docs.python.org/3/library/asyncio-protocol.html]. Make sure to look at the `EchoServer` and `EchoClient` examples.
+
+You shouldn't need to create any Protocol classes in this code. We have already provided them. The classes are:
+
+    class ProxySocket(asyncio.Protocol):
+
+    class HTTPProxy(asyncio.Protocol):
+
+These are the only two protocols that you'll need to deal with. `HTTPProxy` is the protocol that handles incoming requests from the client (e.g., the browser or wget). `ProxySocket` is the protocol that forwards the HTTP request to the end host (e.g., the web server) and receives the responses. The `ProxySocket` class, when created, keeps a back pointer to the `HTTPProxy` class that triggers it. When it receives data, it simply passes it back to `HTTPProxy`.
+
+This process can be visualized as:
+
+    [client] -- new connection ---->  [HTTPProxy]
+
+    [client] -- GET / HTTP/1.1 ---->  [HTTPProxy]
+                Host: example.com
+                                               +->-+
+    [client]                          [HTTPProxy][ProxySocket] -- GET / HTTP/1.1 --> [Server]
+                                                                  Host: example.com
+                                               +-<-+
+    [client]                          [HTTPProxy][ProxySocket] <-- HTTP/1.1 200 OK -- [Server]
+ 
+
+In the code, the `HTTPProxy` hands data off to `ProxySocket` like this:
+
+    self.proxy_socket.transport.write(data)
+
+(`proxy_socket` is set by the `ProxySocket` class in its `connection_made`).
+
+And, `ProxySocket` passes the data back to `HTTPProxy` in its `data_received` method:
+
+    def data_received(self, data):
+        self.proxy.handle_remote_response(data)
+
+Both classes are already defined and do not need any changes.
+
+But the `HTTPPRoxy` class also has a utility class called `TLS_Visibility`. This is the class that enables the `HTTPPRoxy` to intercept the TLS handshake and subvert it. It also enables it to 
+
+    self.tls_handler = TLS_Visibility(server, port)
+
+The `TLS_Visbility` class also handles decrypting encrypted data coming in from the client or the server and re-encrypting it to send to the other end of the connection. `TLS_Visibility` also records the data that it receives and processes the TLS state using another class called `TLSSession`. Both of these classes have the structural elements in place and only require you to fill in stub methods.
+
+For example, here is a stub method in the `TLSSession` class:
+
+    def set_client_random(self, time_part, random_part):
+        # STUDENT TODO
+        """
+        1. set client_time, client_bytes
+        2. calculate client_random. There is a method for this
+        """
+        pass
+
+Remember, for the TLS visibility, you receive data from the client. You have to store, for example, the random number the client sends in its hello message. This method allows you to do that. The client will send both a `time_part` and a completely `random_part`. As the instructions say, you need to set three values:
+
+    client_time
+    client_bytes
+    client_random
+
+The first two should be obvious. The second one says there is "a method for this". Can you look through the methods of this class and see if there's something to help you?
+
+On the other hand, if you look at the stub for `set_server_random`, you will see that the instructions are similar, but there are no inputs? How come there are no inputs for this one? In the client case, you are reading the data from the client. In the server case, you are generating the data. Both the time and random components can be calculated/generated within the function itself.
+
+For some methods, however, you will need to use some methods provided by scapy's TLS library. You COULD implement these yourself, but it's error prone and not necessary. I've put hints in the code where you should use another method. A complete list of the scapy TLS methods you should know are listed in the next section.
+
+## Scapy, Cryptography, and Utilities
+
+Scapy Method list:
+
+1. pkcs_os2ip(b) - converts bytes `b` to integer. Useful for converting DH params to integers
+1. PRF.compute_master_secret(pms, cr, sr) - computes a PRF-generated master secret from `pms`, the pre-master secret, `cr`, the client random, and `sr`, the server random. Note that your PRF object is generated in the `TLSSession` constructor
+1. PRF.derive_key_block(ms, cs, sr, len) - computes a `len` length PRF-generated key block from `ms`, the master secret, `cr, the client random, and `sr` the server random. Note that your PRF object is generated in the `TLSSession`constructor.
+1. PRF.compute_verify_data(party, mode, msgs, ms) - computes a PRF generated verify field. For our purposes, the `party` is always the string `"server"`. Mode will b"server", mode is always the string `"read"` for processing the client's `done` message or `"write"` for creating the server's done message. `msgs` is all of the handshake messages so far and `ms` is the master secret.
+1. _TLSSignature(sig_alg) - constructor for a `TLSSignature` object for signing the DH public key. For our purposes, the `sig_alg` is 0x0401
+1. sig._update_sig(bytes, rsa_pri) - Update a `TLSSignature` object with bytes being signed using an RSA private key. `sig` is a `TLSSignature` object. The update is internal.
+1. X509_Cert(der_bytes) - An X509 certificate object for use in Scapy TLS classes. It can be filled in from DER-encoded bytes of an existing certificate. DO NOT CONFUSE WITH x509 cryptography classes! This is from SCAPY! 
+1. Cert - A Certificate object for use in Scapy TLS classes. DO NOT CONFUSE WITH x509 cryptography classes! This is from SCAPY! 
+1. TLSServerHello(gmt_unix_time. random_bytes, version, cipher) - Create a TLS Server HEllo Scapy object. The version value should be `0x303`and cipher should be `TLS_DHE_RSA_WITH_AES_128_CBC_SHA.val` (don't forget the `.val`).
+1. TLSCertificate(certs) - Create a TLS Certificate Scapy object. The `certs` field should be a list of Scapy certificates (class `Cert` as shown above).
+1. TLSServerKeyExchange(params, sig) - Create a TLS Server Key Exchange Scapy object. `params` should be the server's DH parameters and `sig` should be a `TLSSignature` over the parameters.
+1. TLSChangeCipherSpec() - Create a Scapy TLS Change Cipher Spect message object
+1. tlsSession() - A Scapy TLS Session object. DO NOT CONFUSE with your own `TLSSession` object. We rarely need this, except occasionally to set the version (`session.tls_version = 0x303`)
+1. TLSFinished(vdata, tls_session) - Create a Scapy TLSFinished message. `vdata` is the verify data over handshake packets. Because Scapy screws up if the wrong version is set, you have to set the TLS version using the `tls_session`.
+1. TLSFinished(plaintext_data, tls_session=f_session) - RE-create a TLS Finished message from the client transmitted bytes. Because these bytes were encrypted, they have to be decrypted first. Also, set the version
+1. TLSApplicationData(plaintext) - Create a TLS Application Data object from the bytes transmitted. The Data will have to be decrypted first
+1. TLS(msg) - Create a TLS Scapy message complete with the TLS record layer. `msg` is the internal TLS message type, such as TLS Server Hello
+1. tls_client_key_exchange.exchkeys - Extract the exchange keys from a Scapy `TLSClientKeyExchange` method
+1. ClientDiffieHellmanPublic(exchkeys) - Create a Scapy DH Public key structure from exchange keys.
+1. dhp.dh_Yc - Extract the `Y` component from a Scapy DH public key structure
+1. raw(pkt) - Convert any scapy packet `pkt` into bytes
+
+Cryptography list:
+
+1. dh.DHParameterNumbers(p,q) - generates DH parameter numbers from `p` and `q`
+1. dh.DHPublicNumbers(y, pn) - generates a DH public numbers object from `y` and `pn`, where `pn`, is a DH parameter numbers object.
+1. pno.public_key(default_backend()) - generate a DH public key from `pno`, a public numbers object
+1. dh_pri.exchange(dh_pub) - generate a derived key from a private key/public key DH exchange. Note that your private key is already generated for you in the `TLSSession` constructor
+1. hmac.HMAC(key, hash_type, default_backend()) - Create an HMAC object. The key is the MAC key. For our purposes, `hash_type` is `hashes.SHA1()`. WARNING: Because of name collisions, I recommend `from cryptography.hazmat.primitives import hmac as crypto_hmac'
+1. h.update(bytes) - Update an HMAC object `h` with bytes
+1. h.finalize() - Get the final HMAC from `h` over all input bytes
+1. algorithms.AES(key) - Create an AES algorithm object with a key
+1. modes.CBC(iv) - Create a CBC mode object with an IV
+1. Cipher(alg, mode, default_backend()) - Create a Cipher object; for our purposes, alg and mode will be AES algorithms and CBC modes.
+1. c.encryptor() - Create an encryptor object from `c`, a Cipher
+1. c.decryptor() - Create a decryptor object from `c`, a Cipher
+1. d.update(ciphertext) - Recover plaintext from ciphertext using `d`, a decryptor. 
+1. d.finalize() - Finish a decryption operation for `d`, a decryptor. If the decryptor decrypts in blocks, finalize should not be called until all of the data processed is a multiple of blocklen
+1. e.update(plaintext) - Create ciphertext from plaintext uing `e`, an encryptor
+1. e.finalize() - Finish an encryption operation for `e`, an encryptor. If the encryptor encrypts in blocks, finalize should not be called unless a multiple of blocklen has been encrypted
+1. rsa.generate_private_key(exp, ksize, default_backend()) - Generate a new RSA private key object. The `exp` values should always be  65537. `ksize` is the size of the RSA key.
+1. prikey.pub_key() - For any Cryptography private key class, generate a public key
+1. x509.CertificateBuilder - A Certificate Builder class. Look up documentation in the Python cryptography module
+1. cert.public_bytes(encoding) - Convert a certificate object to bytes. `encoding` should be either `serialization.Encoding.PEM` or `serialization.Encoding.DER`
+1. pri_key.private_bytes(encoding, format, encryption) - Get the bytes of a private key for serialization. Encoding should be `serialization.Encoding.PEM` or `serialization.Encoding.DER`. Format and encryption algorithm should be `serialization.PrivateFormat.TraditionalOpenSSL` and `serialization.NoEncryption()` respectively
+
+Other utilities:
+
+1. struct.pack
+1. struct.unpack
