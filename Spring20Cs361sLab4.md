@@ -9,7 +9,7 @@ Class. Given the realities of the COVID-19 outbreak, we are going to integrate a
 There are THREE major goals for this lab, and the integrated classroom experiences.
 
 1. You will learn a lot more hands-on networking. This includes a deeper understanding of protocols and protocol stacks as well as TCP/IP programming with sockets and asynchronous communication patterns.
-1. You will learn how the TLs protocol works and how to read the RFC's that define this protocol. We will FOCUS on TLS 1.2, and all the labwork will be implemented around TLS 1.3, but we will also discuss the new TLS 1.3 protocol
+1. You will learn how the TLs protocol works and how to read the RFC's that define this protocol. We will FOCUS on TLS 1.2, and all the labwork will be implemented around TLS 1.2, but we will also discuss the new TLS 1.3 protocol
 1. You will learn a little about cryptography including certificates, certificate chains, asymmetric cryptography, symmetric ciphers, MACs, and so forth
 
 In addition to any assigned readings, we will have in-class exercises that will help you complete the lab as well as learn the material in general. These include:
