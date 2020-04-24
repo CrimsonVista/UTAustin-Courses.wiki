@@ -487,4 +487,4 @@ Other utilities:
 
 ## Documentation
 
-1. (Scapy handshake)[https://scapy.readthedocs.io/en/latest/api/scapy.layers.tls.handshake.html]
+1. [Scapy handshake](https://scapy.readthedocs.io/en/latest/api/scapy.layers.tls.handshake.html)
