@@ -84,6 +84,153 @@ In this lab, you are going to create a new policy/controller for the sandbox tha
 
 1. Change directory
 1. Create files for writing
-1. Permit sockets
+1. Permit sockets for a "same origin"
 
-The first assignment is super easy, but it will permit us to get our feet wet.
+The first assignment is super easy, but it will permit us to get our feet wet. And it will help us simply learn how to create a controller file at all.
+
+Currently, the controller we're using is called `pypy_interact.py`. As a reminder, the sandbox interpreter `pypy3-c-sandbox` is just like the `python3` interpreter, except that ALL SYS CALLS are redirected to the controlling program. So, `pypy_interact.py` is determining how to handle all of those calls. Let's see how this is done.
+
+If you look in the `pypy_interact.py` code, you will see this:
+
+    class PyPySandboxedProc(VirtualizedSandboxedProc):
+
+This is the class that handles all of the input from `pypy_interact.py`. There are a few really critical pieces in this class itself, plus a bunch of handlers in the parent class `VirtualizedSandboxedProc`. Here are the things to look for in this file:
+
+    Dir({
+            'bin': Dir({
+                'pypy3-c': RealFile(self.executable),#, mode=0111),
+                'lib-python': RealDir(os.path.join(libroot, 'lib-python'),
+                                      exclude=exclude), 
+                'lib_pypy': RealDir(os.path.join(libroot, 'lib_pypy'),
+                                      exclude=exclude),
+                }),
+             'tmp': tmpdirnode,
+             'dev': Dir({
+                'urandom': RealFile("/dev/urandom")})
+             })
+
+This is an object returned by a function `build_virtual_root`. This function is what is creating a virtual file system! I won't tell you all of how it works; some of this you should explore! But this is where the magic starts.
+
+(PS, do you see `urandom`? See how it is mapped to `RealFile("/dev/urandom")`? This is a mapping from a "file" in the virtual world to a file in the real world. I added this into the virtual file system because Python's random isn't working. You have to access `/dev/urandom` in order to get random numbers. If, in python, you open `/dev/urandom` as a file and call read, you will get random numbers. This is an example of how you "plumb" the virtual file system and virtual sandbox to provide the functionality that you want).
+
+One other key element is:
+
+    virtual_cwd = '/tmp'
+
+This is the current working directory within the virtual filesystem when the sandbox starts.
+
+Now, onto even meatier handling stuff. How do we handle incoming syscalls? The Sandbox system resorts to handling functions within the Sandbox class. These are currently in the parent classes. Let's dig those out. `VirtualizedSandboxProc` is defined in `rpython/translator/sandbox/sandlib.py`. There are also several parent classes for this as well: `SimpleIoSandboxProc` and `VirtualizedSandboxedProc` and `SandboxedProc`. The key thing to look for in these are the `do_ll_os__` functions. The "ll" stands for "low level". So these are "do low-level os" functions. Each is mapped to a different syscall or syscall-related python function. Some are obvious and some aren't. For the most part, you'll only need to experiment with some obvious ones.
+
+For example, take a look at this function:
+
+        def do_ll_os__ll_os_getcwd(self):
+            return self.virtual_cwd
+
+This function is the handler for python's `os.getcwd()`. Remember `virtual_cwd` above?
+
+And this leads us to our first part of the assignment. The current implementation has no support for `os.chdir` (change directory). If you try it in the sandbox shell, you'll get a runtime error. You need to add this.
+
+How?
+
+Well, first, to keep things clean, let's create a new `pypy_interact.py`. Let's call it `lab5_interact.py`. This represents our controller for the sandbox for this lab. You don't need to start from scratch, literally just copy it: `cp pypy_interact.py lab5_interact.py`.
+
+Next, let's create a local `sandlib.py` file. In this file, we'll create our own parent class for our new controller. It will inherit from the `VirtualizedSandboxedProc` that the current controller uses. In short, we'll create an new class in the hierarchy in which we can stick all of our modifications.
+
+So, in your local `sandlib.py` class, create the following object:
+
+
+    from rpython.translator.sandbox.sandlib import VirtualizedSandboxedProc
+
+    class Lab5SandboxedProc(VirtualizedSandboxedProc):
+        pass
+
+Yes, it's an empty class that does nothing, but let's test it out first. Inside `lab5_interact.py`, change the proc class to inhert from this class instead:
+
+    class PyPySandboxedProc(Lab5SandboxedProc):
+
+Now, test this by running the sandbox with the new controller:
+
+    python3 lab5_interact.py pypy3-c-sandbox
+
+It should work exactly like the old one. Now, let's change our version to support changing directories. The first thing we need to do is add a "handler". All handlers in the sandbox are automatically inferred so it's simply a matter of knowing what the incoming syscall looks like. If you look in the original sandlib (`rpython/translator/sandbox/sandlib.py`), you will find this method:
+
+    def handle_message(self, fnname, *args):
+        # fnname had better be convertable to utf-8...
+        fnname = fnname.decode()
+        if '__' in fnname:
+            raise ValueError("unsafe fnname")
+        try:
+            handler = getattr(self, 'do_' + fnname.replace('.', '__'))
+        except AttributeError:
+            raise RuntimeError("no handler for this function")
+        resulttype = getattr(handler, 'resulttype', None)
+        return handler(*args), resulttype
+
+This is where the incoming data from the sandbox is processed. The handle method automatically looks for a python function to handle by creating a `do_` function for it. So, if you didn't know what the handler was for `chdir` for example, you could add a `print` statement to this method, run the interpreter, and call `chdir`. You're welcome to try this, but be warned, this will print out the syscall name of EVERY SYSCALL being called. So be prepared for a lot of output.
+
+I'll tell you, however, that the call you want is `do_ll_os__os_chdir()`. I'll even give you the code for a "basic" version that partially works. In your `Lab5SandboxedProc` class, start with the following:
+
+    def do_ll_os__os_chdir(self, path):
+        self.virtual_cwd = path.decode()
+
+Remember `virtual_cwd`? This is the internal state that controls our current working directory within the virtual filesystem. This handler simply changes that to whatever the string is passed in by the user (it comes in as bytes, so we have to decode to a string).
+
+This handler does work, but only minimally. Try this:
+
+    python3 lab5_interact.py pypy3-c-sandbox
+    >>>> import os
+    >>>> os.chdir("/")
+    >>>> os.listdir(".")
+    ['bin', 'tmp', 'dev']
+
+Not bad, not bad. But it has a couple of problems. First of all, relative paths don't work at all. Nor is there any error checking. That's what you need to figure out. Fortunately, there is already a function that does a lot of this: `translate_path()`. This function is used for opening files. See if you can adapt it to simply give up an absolute path (if relative paths are given) and tell you if the path exists before you set `virtual_cwd`.
+
+Speaking of `open`, now we'll talk about the three handlers that will help us with both of the next parts of the lab. Open, read, and write:
+
+    def do_ll_os__ll_os_open(self, vpathname, flags, mode):
+
+    def do_ll_os__ll_os_read(self, fd, size):
+
+    def do_ll_os__ll_os_write(self, fd, data):
+
+Currently, the system you have only permits reading. Well, writing is permitted to fd's 1 and 2. Can you figure out why?
+
+For part 2 of this lab, you need to permit writing *to the tmp* (virtual) directory only. This only needs to work when the `tmp` directory in the virtual fs is tied to a real directory in the real fs. You need to be able to write to existing files and create non-existent files when you write. You do NOT need to support creating sub directories within tmp.
+
+You will need to look at the file `rpython/translator/sandbox/vfs.py` to see how the system creates a class for handling readable files. You will need to create your own class for a writeable file.
+
+The hardest part will be that the incoming `flags` parameter can be hard to figure out. For the purposes of this lab, you can accept the following pseudo code as how to convert from flags to an open mode for the file:
+
+        if os.O_RDONLY in flags:
+            return "rb"
+        elif os.O_WRONLY in flags and os.O_TRUNC in flags:
+            return "wb"
+        elif os.O_WRONLY in flags:
+            return "ab"
+        elif os.O_RDWR in flags and os.O_TRUNC in flags:
+            return "wb+"
+        elif os.O_RDWR in flags:
+            return "ab+"
+        return "rb"
+
+Don't worry about opening in text mode. Just assume everything is in binary. Please note, this is PSEUDO CODE. You can't actually use "in flags". `Flags` is a bitfield and you'll have to figure out how to check it.
+
+Again, to be clear, in the existing `vfs.py` file, you'll see a `RealFile` class. In your local directory, either in the local `sandlib.py` or in a local `vfs.py` file, you should create your own class (perhaps `ReadWriteFile`) that implements writing as well as reading.
+
+Make sure that a sandbox user can only open a file within the temp directory.
+
+Now, for the final assignment, sockets. If you try to open sockets the normal way, it won't work. We're going to expose the socket interface in the virtual system *as a file!*.
+
+If you look in the original `sandlib` file (under `rpython/translator/sandbox`) you'll see most of the code is already written for you in the un-used `VirtualSocketProc`. The system treats calls to open a file prefixed with `tcp://` as a socket call! It opens the file, returns a file descriptor, and then intercepts the read write calls. If it's a socket, itsends or recv's from the socket, rather than from a file.
+
+This code (not written by me) isn't completely functional. But all that should be required is converting from bytes to strings on the input. It is more-or-less correct regardless and you can use it as a guide.
+
+The final requirement is to only permit outbound socket connections to "same origin". As these files aren't actually going to be downloaded, we will express the "origin" as a command line parameter.
+
+Within your `lab5_interact.py`, please add a command line parameter `--origin`. You will see how command line options are handled in `main()`. It should be hard to add a new one. You will also need to add a parameter to the `Lab5SandboxedProc` class that can be used to pass this into the instance. In the `open` function, you should not permit outbound connections to anywhere except as prefixed by this origin.
+
+## Submission and Grading
+
+This lab is due on the last day of classes, May 8th 2020 at midnight (23:59). You may work in pairs.
+
+As with other labs, please submit via github and tag your submission.
