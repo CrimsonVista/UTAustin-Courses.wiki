@@ -275,6 +275,11 @@ Plus and minus cutoffs will be determined based on score distribution.
 Participation—in lecture, at office hours, and on Piazza—may affect your 
 final grade at the margin.
 
+We ended up having 2 papers in the first half of the semester and 
+one paper in place of the final at the end. The first two papers are graded
+at 7.5% each and the final paper worth 10% (for the total of the 25%
+written homework score).
+
 You may request a regrade of a programming project, homework, or 
 midterm no later than two weeks after that project, homework, or 
 midterm is handed back. You should do so in writing, by e-mail to the 
