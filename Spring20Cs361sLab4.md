@@ -489,3 +489,9 @@ Other utilities:
 
 1. [Python Cryptography](https://cryptography.io/en/latest/)
 1. [Scapy TLS handshake](https://scapy.readthedocs.io/en/latest/api/scapy.layers.tls.handshake.html)
+
+## Submission and Grading
+
+This lab is due on the last day of classes, April 27th 2020 at midnight (23:59). You may work in pairs.
+
+As with other labs, please submit via github and tag your submission.
