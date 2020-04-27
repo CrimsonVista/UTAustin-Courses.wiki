@@ -495,3 +495,8 @@ Other utilities:
 This lab is due on the last day of classes, April 27th 2020 at midnight (23:59). You may work in pairs.
 
 As with other labs, please submit via github and tag your submission.
+
+1. Create a subdirectory in your github repository called labs/lab4. This should be the same repo that you used in the previous labs.
+1. Add a file called labs/lab4/ID.txt that contains either one line (if you worked by yourself) or two lines (if you worked with a partner), each in the following format: ProjID EID FirstName LastName. Here ProjID is the four-digit ID that you used in previous labs.
+1. Add your finalized `http_proxy_student.py` file
+1. Tag your commit using git tag lab4-1.0. If you make a change after submission, re-commit and tag with git tag lab4-1.x where x is one greater than the last submission
