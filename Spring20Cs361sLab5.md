@@ -170,7 +170,7 @@ This is where the incoming data from the sandbox is processed. The handle method
 
 I'll tell you, however, that the call you want is `do_ll_os__os_chdir()`. I'll even give you the code for a "basic" version that partially works. In your `Lab5SandboxedProc` class, start with the following:
 
-    def do_ll_os__os_chdir(self, path):
+    def do_ll_os__ll_os_chdir(self, path):
         self.virtual_cwd = path.decode()
 
 Remember `virtual_cwd`? This is the internal state that controls our current working directory within the virtual filesystem. This handler simply changes that to whatever the string is passed in by the user (it comes in as bytes, so we have to decode to a string).
