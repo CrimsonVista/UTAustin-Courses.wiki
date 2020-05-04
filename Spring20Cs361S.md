@@ -272,7 +272,7 @@ scores to letter grades: A/B cutoff at 85%; B/C cutoff at 76%; C/D cutoff
 at 67%; and D/F cutoff at 58%. We may adjust these cutoffs (downward) if 
 we determine that some assignments were more difficult than intended. 
 Plus and minus cutoffs will be determined based on score distribution. 
-Participation—in lecture, at office hours, and on Piazza—may affect your 
+Participation—in lecture, at office hours, and on Slack—may affect your 
 final grade at the margin.
 
 We ended up having 2 papers in the first half of the semester and 
@@ -304,10 +304,10 @@ Any work submitted after a due date will be worth 80%. The professor
 may adjust due dates should the class require more time for learning
 the concepts.
 
-While there is 
-no final exam for this class, the university-assigned date for the
-final exam, if there was one, is the last day that any work can be
+May 19th, the last day of University scheduled final exames, is the last day that any work can be
 submitted for grading.
+
+There will also be a [final paper](Spring20Cs361SFinalPaper) due on May 19th.
 
 # Calendar
 [Public Google Calendar](https://calendar.google.com/calendar/embed?src=crimsonvista.com_uea6dac74pbfsvnce5t5bbm9mc%40group.calendar.google.com&ctz=America%2FChicago)
@@ -337,6 +337,7 @@ Sequential Data:
 | In-class Essay for Midterm 1 | 3/11/2020 | 3/11/2020 |
 | [Lab 4, TLS MITM](Spring20Cs361sLab4) | 3/30/2020 | 4/27/2020 |
 | [Lab 5, Mobile Code](Spring20Cs361sLab5) | 4/27/2020 | 5/8/2020 |
+| [final paper](Spring20Cs361SFinalPaper) | 5/4/2020 | 5/19/2020 |
 
 # Resources
 
