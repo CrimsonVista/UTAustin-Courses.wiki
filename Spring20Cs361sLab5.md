@@ -217,7 +217,7 @@ Don't worry about opening in text mode. Just assume everything is in binary. Ple
 
 Again, to be clear, in the existing `vfs.py` file, you'll see a `RealFile` class. In your local directory, either in the local `sandlib.py` or in a local `vfs.py` file, you should create your own class (perhaps `ReadWriteFile`) that implements writing as well as reading.
 
-Make sure that a sandbox user can only open a file within the temp directory.
+Make sure that a sandbox user can only open a file for writing within the temp directory.
 
 Now, for the final assignment, sockets. If you try to open sockets the normal way, it won't work. We're going to expose the socket interface in the virtual system *as a file!*.
 
