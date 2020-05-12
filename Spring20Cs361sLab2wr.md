@@ -4,7 +4,7 @@
 |---|---|
 | Assigned | 2/19/2020 |
 | Due      | 3/11/2020 |
-| Points   | 50 |
+| Points   | 100 |
 
 ## Description
 
